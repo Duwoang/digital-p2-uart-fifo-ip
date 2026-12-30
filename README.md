@@ -1,5 +1,7 @@
 # UART TX/RX with Synchronous FIFOs in SystemVerilog
 
+[![ci](https://github.com/Duwoang/digital-p2-uart-fifo-ip/actions/workflows/ci.yml/badge.svg)](https://github.com/Duwoang/digital-p2-uart-fifo-ip/actions/workflows/ci.yml)
+
 A small reusable UART IP (8-N-1, one clock) with a 16×8 FIFO and a valid/ready interface on each side. The focus is on verification: independent UART models, assertions bound to the RTL, functional coverage, mutation checks, and a measured limit for baud-rate error.
 
 Author: **DungHoang**, Electronics & Telecommunications student at HCMUT. Companion projects: [digital-p1-rtl-cpu9](https://github.com/Duwoang/digital-p1-rtl-cpu9) (9-bit CPU), [verilog-datapath-arithmetic](https://github.com/Duwoang/verilog-datapath-arithmetic).

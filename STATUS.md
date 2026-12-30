@@ -1,6 +1,6 @@
 # STATUS: UART TX/RX + FIFO IP
 
-Last updated: 2026-12-22
+Last updated: 2026-12-30
 
 ## Gates
 
@@ -12,7 +12,8 @@ Last updated: 2026-12-22
 | G3 | `rx_sync`, `uart_rx`, `uart_driver`, T03, T04, T06, T15, baud sweep T05 | PASS | `results/tb_uart_rx.log`, `results/tb_baud_sweep.log` |
 | G4 | `uart_fifo_top`, `uart_fifo_top_sva`, T12–T18, T20, T21, 20 seeds, cov `10/10` | PASS | `results/tb_uart_fifo_top.log`, `results/tb_uart_fifo_top__seeds.log`, `results/func_cov.log` |
 | G5 | Lint (`6/6`), Yosys synth, mutation (`11/11`), README | PASS | `results/yosys_synth.log`, `results/mutation_check.log` |
+| CI | GitHub Actions `ci` #1 on `main` (`0f9d688`, `make regress`, `1m 3s`) | PASS | [Actions](https://github.com/Duwoang/digital-p2-uart-fifo-ip/actions/workflows/ci.yml) |
 
 ## Not run
 
-CI on GitHub (runs at the first push), board demo, FPGA/ASIC timing.
+Board demo, FPGA/ASIC timing.
