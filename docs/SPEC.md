@@ -83,6 +83,8 @@ Ports: see `rtl/uart_fifo_top.sv`. `s_tx_*` is driven by the user logic, which m
 
 Prediction, to be compared with `tb_baud_sweep` (T05). The receiver samples the stop bit 9.5 of its own bit times after the start edge.
 
+![RX sampling points and the two limits](rx_sampling.png)
+
 - Slow sender: the sample must still fall after bit 7 ends → `9.5 * N > 9 * T` ⇒ `1 + e > 9 / 9.5` ⇒ **`e > −5.26%`**.
 - Fast sender, back-to-back frames: the sample must fall before the stop bit ends → `9.5 * N < 10 * T` ⇒ `1 + e < 10 / 9.5` ⇒ **`e < +5.26%`**.
 

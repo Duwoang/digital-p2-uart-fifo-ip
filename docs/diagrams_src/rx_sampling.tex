@@ -1,0 +1,29 @@
+\documentclass[border=10pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[>={Stealth[length=2.2mm]}, x=1.35cm, y=1cm]
+  \tikzset{lab/.style={font=\footnotesize\ttfamily}, txt/.style={font=\footnotesize}}
+  \node[lab, anchor=east] at (-0.75,0.45) {rxd};
+  % line: idle, start, 8 data bits, stop, next start
+  \draw[wire] (-0.6,0.9) -- (0,0.9) -- (0,0) -- (1,0);
+  \foreach \i in {0,...,7} {
+    \draw[wire] (\i+1,0) rectangle (\i+2,0.9);
+    \node[lab] at (\i+1.5,0.45) {D\i};
+  }
+  \node[txt] at (0.5,0.25) {start};
+  \draw[wire] (9,0) -- (9,0.9) -- (10,0.9) -- (10,0) -- (10.6,0);
+  \node[txt] at (9.5,0.62) {stop};
+  % sampling points
+  \foreach \k in {0,...,9} \draw[->, line width=0.9pt, blue!70!black] (\k+0.5,-0.75) -- (\k+0.5,-0.08);
+  \node[txt, text=blue!70!black, anchor=east] at (-0.1,-0.45) {RX samples};
+  \node[lab, text=blue!70!black] at (0.5,-1.0) {0.5};
+  \foreach \k in {1,...,9} \node[lab, text=blue!70!black] at (\k+0.5,-1.0) {\k.5};
+  % limits
+  \draw[dashed, line width=0.8pt, red!65!black] (9,1.05) -- (9,2.05);
+  \draw[dashed, line width=0.8pt, red!65!black] (10,1.05) -- (10,2.05);
+  \draw[->, line width=0.9pt, red!65!black] (9.5,1.55) -- (9.03,1.55);
+  \draw[->, line width=0.9pt, red!65!black] (9.5,1.55) -- (9.97,1.55);
+  \node[txt, anchor=east, align=right] at (8.9,1.6) {slow sender\\limit $-5.26\,\%$};
+  \node[txt, anchor=west, align=left] at (10.1,1.6) {fast sender\\limit $+5.26\,\%$};
+\end{tikzpicture}
+\end{document}
