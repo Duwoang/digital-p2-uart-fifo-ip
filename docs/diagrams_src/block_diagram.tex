@@ -1,0 +1,35 @@
+\documentclass[border=10pt]{standalone}
+\input{common.tex}
+\begin{document}
+\begin{tikzpicture}[>={Stealth[length=2.5mm]}]
+  \tikzset{b/.style={blk, minimum width=2.6cm, minimum height=1.2cm}, port/.style={font=\footnotesize\ttfamily}}
+  % TX path
+  \node[b] (txf) at (0,0) {\texttt{sync\_fifo}\\\scriptsize TX, 16 $\times$ 8};
+  \node[b] (tx)  at (6.2,0) {\texttt{uart\_tx}\\\scriptsize FSM + \texttt{baud\_gen}};
+  \draw[bus,->] (-4.2,0.3) node[port, left] {s\_tx\_data[7:0]} -- (txf.west |- 0,0.3); \buswidth{-2.9,0.3}{8}
+  \draw[wire,<->] (-4.2,-0.3) node[port, left] {s\_tx\_valid / ready} -- (txf.west |- 0,-0.3);
+  \draw[bus,->] (txf.east |- 0,0.3) -- (tx.west |- 0,0.3); \buswidth{3.1,0.3}{8}
+  \draw[wire,<->] (txf.east |- 0,-0.3) -- node[port, below] {valid / ready} (tx.west |- 0,-0.3);
+  \draw[wire,->] (tx.east) -- (13.6,0) node[port, right] {uart\_tx};
+  % RX path
+  \node[b] (rxf) at (0,-3.2) {\texttt{sync\_fifo}\\\scriptsize RX, 16 $\times$ 8};
+  \node[b] (rx)  at (6.2,-3.2) {\texttt{uart\_rx}\\\scriptsize FSM, mid-bit sampling};
+  \node[b, fill=green!5, minimum width=2.0cm] (sy) at (11,-3.2) {\texttt{rx\_sync}\\\scriptsize 2 FF};
+  \draw[wire,->] (13.6,-3.2) node[port, right] {uart\_rx} -- (sy.east);
+  \draw[wire,->] (sy.west) -- node[port, above] {rxd} (rx.east);
+  \draw[bus,->] (rx.west |- 0,-2.9) -- (rxf.east |- 0,-2.9); \buswidth{3.1,-2.9}{8}
+  \draw[wire,->] (rx.west |- 0,-3.5) -- node[port, below] {rx\_valid} (rxf.east |- 0,-3.5);
+  \draw[bus,->] (rxf.west |- 0,-2.9) -- (-4.2,-2.9) node[port, left] {m\_rx\_data[7:0]}; \buswidth{-2.9,-2.9}{8}
+  \draw[wire,<->] (rxf.west |- 0,-3.5) -- (-4.2,-3.5) node[port, left] {m\_rx\_valid / ready};
+  % flags
+  \node[b, fill=green!5] (fl) at (0,-6.0) {error flags\\\scriptsize sticky, SET wins};
+  \draw[wire,->] (rx.south) |- node[port, above, pos=0.75] {frame\_err} (fl.east |- 0,-5.8);
+  \draw[wire,->] (rxf.south) -- node[port, right] {full, byte lost} (fl.north);
+  \draw[wire,->] (fl.west |- 0,-5.7) -- (-4.2,-5.7) node[port, left] {rx\_frame\_err, rx\_overrun};
+  \draw[wire,->] (-4.2,-6.3) node[port, left] {clear\_errors} -- (fl.west |- 0,-6.3);
+  \begin{scope}[on background layer]
+    \draw[dashed, line width=0.8pt, black!50, rounded corners=3pt] (-3.7,1.4) rectangle (12.9,-7.1);
+    \node[font=\small\ttfamily, anchor=north east, text=black!70] at (12.7,-6.5) {uart\_fifo\_top};
+  \end{scope}
+\end{tikzpicture}
+\end{document}
