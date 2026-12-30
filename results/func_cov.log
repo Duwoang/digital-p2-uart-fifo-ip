@@ -1,0 +1,11 @@
+HIT  sync_fifo_sva.sv             c_empty_push_pop                 463
+HIT  sync_fifo_sva.sv             c_full                           42252
+HIT  sync_fifo_sva.sv             c_full_push_pop                  621
+HIT  sync_fifo_sva.sv             c_full_push_rejected             39348
+HIT  uart_fifo_top_sva.sv         c_clear_with_frame_err           1
+HIT  uart_fifo_top_sva.sv         c_clear_with_overrun             1
+HIT  uart_fifo_top_sva.sv         c_frame_err                      39
+HIT  uart_fifo_top_sva.sv         c_overrun                        40
+HIT  uart_fifo_top_sva.sv         c_rx_stalled                     20976
+HIT  uart_fifo_top_sva.sv         c_tx_backpressure                38251
+== functional coverage: 10/10 cover points hit ==

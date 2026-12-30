@@ -1,0 +1,19 @@
+INFO tb_sync_fifo seed=1
+PASS T07_empty_pop_count
+PASS T07_empty_pop_valid
+PASS T10_empty_pp_count
+PASS T10_empty_pp_valid
+PASS T10_empty_pp_head
+PASS FILL_count
+PASS T08_full_push_count
+PASS T08_full_push_head
+PASS T09_full_pp_count
+PASS T09_full_pp_head
+PASS DRAIN_count
+PASS T11_min_transfers
+PASS T11_push_eq_pop
+INFO T11 accepted_pushes=1115 accepted_pops=1115
+PASS RST_count_zero
+PASS RST_valid_zero
+ALL PASS
+- tb/tb_sync_fifo.sv:135: Verilog $finish

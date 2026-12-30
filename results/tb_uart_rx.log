@@ -1,0 +1,23 @@
+INFO tb_uart_rx seed=1
+PASS T03_rx_count
+PASS T03_ferr_zero
+PASS T03_byte0_a5
+PASS T03_byte1_00
+PASS T03_byte2_ff
+PASS T03_byte3_5a
+PASS T03_byte4_3c
+PASS T04_no_ghost_byte
+PASS T04_no_ferr
+PASS T04_alive_count
+PASS T04_alive_byte
+PASS T06_dropped
+PASS T06_ferr_one
+PASS T15_no_ghost_byte
+PASS T15_no_ferr
+PASS T15_next_count
+PASS T15_next_byte
+PASS T15b_not_armed_no_byte
+PASS T15b_not_armed_no_ferr
+PASS T15b_next_byte
+ALL PASS
+- tb/tb_uart_rx.sv:112: Verilog $finish

@@ -1,0 +1,8 @@
+Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+PASS lint baud_gen
+PASS lint rx_sync
+PASS lint sync_fifo
+PASS lint uart_fifo_top
+PASS lint uart_rx
+PASS lint uart_tx
+== lint: 6 pass, 0 fail, 0 skip ==

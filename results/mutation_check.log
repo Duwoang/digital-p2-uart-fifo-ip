@@ -1,0 +1,12 @@
+[CAUGHT]  fifo_pointer_on_request by tb_sync_fifo
+[CAUGHT]  fifo_no_full_pp by tb_sync_fifo
+[CAUGHT]  tx_msb_first by tb_uart_tx
+[CAUGHT]  tx_bit_one_clock_short by tb_uart_tx
+[CAUGHT]  rx_skip_wait_idle by tb_uart_rx
+[CAUGHT]  rx_arm_on_one_sample by tb_uart_rx
+[CAUGHT]  rx_sync_resets_to_1 by tb_uart_rx
+[CAUGHT]  rx_sample_quarter_bit by tb_baud_sweep
+[CAUGHT]  top_ferr_clear_wins by tb_uart_fifo_top
+[CAUGHT]  top_overrun_clear_wins by tb_uart_fifo_top
+[CAUGHT]  top_overrun_on_full_only by tb_uart_fifo_top
+== 11/11 mutants caught ==

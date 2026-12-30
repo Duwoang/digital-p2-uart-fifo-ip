@@ -1,0 +1,21 @@
+INFO tb_uart_tx seed=1
+PASS INIT_txd_high
+PASS INIT_ready
+PASS T02_edge_count
+PASS T02_bit0_clks
+PASS T02_bit1_clks
+PASS T02_bit2_clks
+PASS T02_bit3_clks
+PASS T02_bit4_clks
+PASS T02_bit5_clks
+PASS T02_bit6_clks
+PASS T02_bit7_clks
+PASS T02_bit8_clks
+PASS T01_stop_errors
+PASS T01_rx_count
+PASS T01_byte0_55
+PASS T01_byte1_aa
+PASS T01_byte2_00
+PASS T01_byte3_ff
+ALL PASS
+- tb/tb_uart_tx.sv:79: Verilog $finish
