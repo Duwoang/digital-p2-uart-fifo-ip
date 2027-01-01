@@ -14,7 +14,10 @@ SRC     := $(wildcard $(RTL_DIR)/*.sv) $(wildcard sva/*.sv) $(wildcard tb/bfm/*.
 # --assert is required: without it Verilator skips every SVA assertion silently.
 VFLAGS  := --binary --timing --assert -j 0 -Icommon -Wno-TIMESCALEMOD
 
-.PHONY: sim regress lint cov synth mutation seeds clean
+PERIOD  ?= 20
+PDK     ?= $(HOME)/pdk
+export PDK PERIOD
+.PHONY: sim regress lint cov synth synth_sky130 sta mutation seeds clean
 
 sim:
 	@mkdir -p $(BLD)
@@ -30,6 +33,10 @@ cov:
 	@bash scripts/func_cov.sh
 synth:
 	@bash scripts/synth.sh
+synth_sky130:
+	@bash scripts/synth_sky130.sh
+sta:
+	@bash scripts/sta.sh
 mutation:
 	@bash scripts/mutation_check.sh
 seeds:
