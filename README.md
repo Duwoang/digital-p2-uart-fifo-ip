@@ -45,8 +45,8 @@ Constraints: [constraints/uart_fifo.sdc](constraints/uart_fifo.sdc) (`input_dela
 | `ff` (−40 °C, 1.95 V) | **`+11.124 ns`** | `+0.150 ns` | **`+11.124 ns`** | `+17.917 ns` | `+14.276 ns` | `-` |
 
 - `ss` period sweep (`results/asic/sta_r0_p*_ss_n40C_1v40.log`): `15 ns` (`+2.055`), `14 ns` (`+1.055`), **`13 ns` (`+0.055` PASS)**, `12.9 ns` (`−0.045` FAIL), `12 ns` (`−0.945` FAIL).
-- Worst `reg2reg` path (`ss`, `20 ns`): `_3191_/Q → _3220_/D`, total arrival `11.873 ns`, of which **`CLK→Q` alone is `6.063 ns` (51%)** because net `_0004_` fans out to **`92` cell inputs** without post-map buffer insertion (Yosys `dfflibmap` maps flops before `abc`, and `abc` does not buffer flop `Q` pins or run CTS/`repair_design`).
-- Why `uart_rx` has `set_false_path` *plus* `set_input_delay`: the pin is asynchronous and feeds straight into the 2-FF `rx_sync`, so setup/hold to `clk` is meaningless; keeping `set_input_delay` keeps OpenSTA `check_setup` clean (`0` unconstrained endpoints).
+- Worst register-to-register path at `ss`: half of the delay is one flip-flop that drives 92 inputs. Yosys does not buffer flip-flop outputs; a place-and-route tool would.
+- `uart_rx` is asynchronous and goes straight into the two-flip-flop synchronizer, so setup and hold to `clk` mean nothing there: it is a false path. Its input delay is kept only so that `check_setup` reports no unconstrained input.
 
 ![UART RX baud-rate tolerance](docs/baud_sweep.svg)
 
@@ -86,7 +86,7 @@ Why about `±5.26%`: the receiver aligns once, on the start edge, and takes its 
 ## Sources & AI Assistance
 
 - Standard 8-N-1 UART protocol; Clifford E. Cummings FIFO patterns.
-- AI tools (Claude) suggested the RTL structure and prepared the starting skeleton, scripts and diagrams; the author wrote and implemented the RTL, assertions and testbenches from them. AI also helped with the final review: a few extra tests and the documentation. All results are backed by logs in `results/`.
+- AI tools (Claude) set the direction of the project and prepared the skeleton: the RTL structure, the scripts and the diagrams. The author implemented the RTL, the assertions and the testbenches on that skeleton, then the constraints and the STA of v1.1 following a written guide. AI also helped with the review (the two extra mutants and their tests) and the wording of the documents.
 
 ## Quick Start
 
