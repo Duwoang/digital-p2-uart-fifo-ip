@@ -1,0 +1,66 @@
+
+18. Printing statistics.
+
+=== uart_fifo_top ===
+
+   Number of wires:               1868
+   Number of wire bits:           1890
+   Number of public wires:         348
+   Number of public wire bits:     370
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1876
+     sky130_fd_sc_hd__a211oi_1       8
+     sky130_fd_sc_hd__a21boi_0       2
+     sky130_fd_sc_hd__a21oi_1      114
+     sky130_fd_sc_hd__a221o_1        8
+     sky130_fd_sc_hd__a221oi_1      10
+     sky130_fd_sc_hd__a22oi_1        3
+     sky130_fd_sc_hd__a311oi_1      11
+     sky130_fd_sc_hd__a31oi_1       16
+     sky130_fd_sc_hd__a32o_1         7
+     sky130_fd_sc_hd__a32oi_1       16
+     sky130_fd_sc_hd__and3_1         2
+     sky130_fd_sc_hd__buf_1          1
+     sky130_fd_sc_hd__buf_2         16
+     sky130_fd_sc_hd__buf_4         32
+     sky130_fd_sc_hd__buf_6          6
+     sky130_fd_sc_hd__clkbuf_1      14
+     sky130_fd_sc_hd__dfxtp_1      352
+     sky130_fd_sc_hd__inv_1        111
+     sky130_fd_sc_hd__inv_2         12
+     sky130_fd_sc_hd__inv_4          2
+     sky130_fd_sc_hd__lpflow_clkbufkapwr_1     24
+     sky130_fd_sc_hd__lpflow_clkbufkapwr_2      4
+     sky130_fd_sc_hd__lpflow_inputiso1p_1      1
+     sky130_fd_sc_hd__mux2_2        36
+     sky130_fd_sc_hd__nand2_1      548
+     sky130_fd_sc_hd__nand2_2        7
+     sky130_fd_sc_hd__nand2_4        5
+     sky130_fd_sc_hd__nand2b_1       1
+     sky130_fd_sc_hd__nand3_1       38
+     sky130_fd_sc_hd__nand3_2        4
+     sky130_fd_sc_hd__nand3_4        4
+     sky130_fd_sc_hd__nand4_1        7
+     sky130_fd_sc_hd__nand4_2        2
+     sky130_fd_sc_hd__nand4_4        5
+     sky130_fd_sc_hd__nor2_1        72
+     sky130_fd_sc_hd__nor2_2         4
+     sky130_fd_sc_hd__nor2_4         5
+     sky130_fd_sc_hd__nor3_1        15
+     sky130_fd_sc_hd__nor3_4         3
+     sky130_fd_sc_hd__nor4_1         2
+     sky130_fd_sc_hd__o211ai_1      13
+     sky130_fd_sc_hd__o21ai_0      313
+     sky130_fd_sc_hd__o21ai_1        4
+     sky130_fd_sc_hd__o21ai_2        2
+     sky130_fd_sc_hd__o22ai_1        1
+     sky130_fd_sc_hd__o22ai_2        1
+     sky130_fd_sc_hd__o31ai_1        2
+     sky130_fd_sc_hd__or2_2          1
+     sky130_fd_sc_hd__xnor2_1        5
+     sky130_fd_sc_hd__xor2_1         4
+
+   Chip area for module '\uart_fifo_top': 14689.088000
+
