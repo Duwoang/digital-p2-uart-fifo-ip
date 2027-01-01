@@ -121,3 +121,15 @@ Tier M is needed for v1.0. Results are recorded in [STATUS.md](../STATUS.md).
 | T24 | 14 | M | clean checkout | regression passes on GitHub Actions | `.github/workflows/ci.yml` |
 
 T19 (long TX → RX loopback) is left out on purpose: a loopback still passes when TX and RX share the same mistake.
+
+## 10. Pre-layout `sky130_fd_sc_hd` synthesis & STA
+
+Constraints: `constraints/uart_fifo.sdc` (50 MHz / `20 ns`, uncertainty `0.20 / 0.10 ns`, `input_delay 0.4·T / 0.20 ns`, `output_delay 0.2·T / 0.00 ns`, `load 0.02 pF`, `set_false_path -from [get_ports uart_rx]`). Synthesized with Yosys `0.33` (`352` FFs, `14,689.09 µm²`, cells only); analyzed with OpenSTA `2.3.1` (`STA_FLOW_OK=YES`, `TIMING_TARGET_MET=PASS`):
+
+| Corner | Setup slack (`20 ns`) | Hold slack (`20 ns`) | Critical group |
+|---|:-:|:-:|---|
+| `ss` (−40 °C, 1.40 V) | `+6.243 ns` | `+0.571 ns` | `reg2out` (`reg2reg`: `+7.055`, `in2reg`: `+7.254`) |
+| `tt` (25 °C, 1.80 V) | `+10.661 ns` | `+0.277 ns` | `in2reg` (`reg2out`: `+13.256`, `reg2reg`: `+16.706`) |
+| `ff` (−40 °C, 1.95 V) | `+11.124 ns` | `+0.150 ns` | `in2reg` (`reg2out`: `+14.276`, `reg2reg`: `+17.917`) |
+
+At `ss`, the swept minimum period is **`13 ns` (`+0.055 ns` PASS)**; `12.9 ns` fails (`−0.045 ns`). No layout, CTS, or wire parasitics are included.

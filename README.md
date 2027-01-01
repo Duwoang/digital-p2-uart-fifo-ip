@@ -12,7 +12,8 @@ Author: **DungHoang**, Electronics & Telecommunications student at HCMUT. Compan
 | :--- | :--- |
 | **Design** | `sync_fifo` (show-ahead, 16×8), `baud_gen`, `uart_tx`, `uart_rx` with mid-bit sampling, 2-FF `rx_sync` (reset to `0`), sticky framing / overrun flags (SET wins over CLEAR) |
 | **Verification** | `5/5` testbenches PASS, `6/6` lint PASS (`0` warnings), `10/10` SVA cover points hit, `20/20` random seeds PASS (`tb_uart_fifo_top`), `11/11` mutants caught |
-| **Tools** | Verilator `5.020` (simulation, SVA, coverage, lint), Yosys `0.33` (synthesis sanity check), GitHub Actions |
+| **ASIC (pre-layout)** | Yosys `0.33` + OpenSTA `2.3.1` on `sky130_fd_sc_hd` (`14,689 µm²`, `352` FFs, 3-corner @ `20 ns` PASS, `ss` min period `13 ns`) |
+| **Tools** | Verilator `5.020`, Yosys `0.33`, OpenSTA `2.3.1`, GitHub Actions |
 
 Specification: [docs/SPEC.md](docs/SPEC.md) · status per test: [STATUS.md](STATUS.md) · bug log: [notes/bugs.md](notes/bugs.md) · tool versions: [docs/TOOLCHAIN.md](docs/TOOLCHAIN.md) · future work: [notes/improvements.md](notes/improvements.md)
 
@@ -30,6 +31,22 @@ Not drawn: `clk`, `rst_n`, `tx_busy`, `tx_count`, `rx_count`.
 | Random end-to-end test | `256` bytes/dir × **`20/20`** seeds PASS | [results/tb_uart_fifo_top__seeds.log](results/tb_uart_fifo_top__seeds.log) |
 | Mutation check | **`11/11`** mutants caught | [results/mutation_check.log](results/mutation_check.log) |
 | Yosys synthesis sanity | PASS (`0` latches, clean netlist) | [results/yosys_synth.log](results/yosys_synth.log) |
+| `sky130` cells / area | `352` FFs, `14,689.09 µm²` (`tt`, cells only) | [results/asic/stat_r0.txt](results/asic/stat_r0.txt) |
+| `sky130` STA @ `20 ns` (`ss`) | setup `+6.243 ns`, hold `+0.571 ns`, `13 ns` min pass (`12.9 ns` fail) | [results/asic/sta_r0_p20_ss_n40C_1v40.log](results/asic/sta_r0_p20_ss_n40C_1v40.log) |
+
+### 3-Corner `sky130_fd_sc_hd` STA @ `20 ns` (Pre-Layout, Ideal Clock)
+
+Constraints: [constraints/uart_fifo.sdc](constraints/uart_fifo.sdc) (`input_delay = 0.4·T / 0.20 ns`, `output_delay = 0.2·T / 0.00 ns`, uncertainty `0.20 / 0.10 ns`, `load = 0.02 pF`, `set_false_path -from [get_ports uart_rx]`). Status: **`STA_FLOW_OK=YES`**, **`TIMING_TARGET_MET=PASS`**.
+
+| Corner | Worst setup | Hold | `in2reg` | `reg2reg` | `reg2out` | `in2out` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `ss` (−40 °C, 1.40 V) | **`+6.243 ns`** | `+0.571 ns` | `+7.254 ns` | `+7.055 ns` | **`+6.243 ns`** | `-` |
+| `tt` (25 °C, 1.80 V) | **`+10.661 ns`** | `+0.277 ns` | **`+10.661 ns`** | `+16.706 ns` | `+13.256 ns` | `-` |
+| `ff` (−40 °C, 1.95 V) | **`+11.124 ns`** | `+0.150 ns` | **`+11.124 ns`** | `+17.917 ns` | `+14.276 ns` | `-` |
+
+- `ss` period sweep (`results/asic/sta_r0_p*_ss_n40C_1v40.log`): `15 ns` (`+2.055`), `14 ns` (`+1.055`), **`13 ns` (`+0.055` PASS)**, `12.9 ns` (`−0.045` FAIL), `12 ns` (`−0.945` FAIL).
+- Worst `reg2reg` path (`ss`, `20 ns`): `_3191_/Q → _3220_/D`, total arrival `11.873 ns`, of which **`CLK→Q` alone is `6.063 ns` (51%)** because net `_0004_` fans out to **`92` cell inputs** without post-map buffer insertion (Yosys `dfflibmap` maps flops before `abc`, and `abc` does not buffer flop `Q` pins or run CTS/`repair_design`).
+- Why `uart_rx` has `set_false_path` *plus* `set_input_delay`: the pin is asynchronous and feeds straight into the 2-FF `rx_sync`, so setup/hold to `clk` is meaningless; keeping `set_input_delay` keeps OpenSTA `check_setup` clean (`0` unconstrained endpoints).
 
 ![UART RX baud-rate tolerance](docs/baud_sweep.svg)
 
@@ -55,7 +72,7 @@ Why about `±5.26%`: the receiver aligns once, on the start edge, and takes its 
 
 ## Limitations
 
-- Simulation, lint, and generic Yosys sanity check only: no board run, no FPGA/ASIC timing or area claim.
+- Pre-layout only: ideal clock, zero wire parasitics, no place-and-route, no board run.
 - Baud-rate sweep uses ideal clocks without jitter or line noise.
 - No parity, no hardware flow control (RTS/CTS), single clock domain.
 
@@ -78,16 +95,19 @@ make regress                          # 5 TBs + 6 lint checks
 make cov                              # functional coverage (10/10)
 make mutation                         # injected-bug check (11/11)
 make seeds T=tb_uart_fifo_top N=20    # 20 random seeds
-make synth                            # Yosys sanity check
+make synth                            # Yosys generic sanity check
+make synth_sky130                     # Yosys -> sky130_fd_sc_hd netlist
+make sta PERIOD=20                    # 3-corner OpenSTA (pre-layout)
 ```
 
 ```text
-rtl/      synthesizable RTL (6 modules)
-tb/       testbenches; tb/bfm/ holds the UART driver and monitor
-sva/      assertions and cover points, attached with bind
-common/   shared check macros
-docs/     specification, toolchain notes, figures and their sources
-results/  logs behind every number in this README
-notes/    bug log and future work
-scripts/  regression, lint, coverage, mutation, seeds, synthesis, plot
+rtl/          synthesizable RTL (6 modules)
+tb/           testbenches; tb/bfm/ holds the UART driver and monitor
+sva/          assertions and cover points, attached with bind
+constraints/  SDC timing constraints for OpenSTA
+common/       shared check macros
+docs/         specification, toolchain notes, figures and their sources
+results/      logs; results/asic/ holds sky130 netlist and STA reports
+notes/        bug log and future work
+scripts/      regression, lint, coverage, mutation, seeds, synthesis, STA, plot
 ```
