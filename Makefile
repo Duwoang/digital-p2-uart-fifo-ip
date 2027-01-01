@@ -17,7 +17,7 @@ VFLAGS  := --binary --timing --assert -j 0 -Icommon -Wno-TIMESCALEMOD
 PERIOD  ?= 20
 PDK     ?= $(HOME)/pdk
 export PDK PERIOD
-.PHONY: sim regress lint cov synth synth_sky130 sta mutation seeds clean
+.PHONY: sim regress lint cov libs synth synth_sky130 sta mutation seeds clean
 
 sim:
 	@mkdir -p $(BLD)
@@ -31,6 +31,8 @@ lint:
 	@bash scripts/lint.sh
 cov:
 	@bash scripts/func_cov.sh
+libs:
+	@bash scripts/get_libs.sh
 synth:
 	@bash scripts/synth.sh
 synth_sky130:
